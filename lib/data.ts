@@ -69,6 +69,25 @@ export const projects = [
     solution: "Built a Spring Boot 4 (Jakarta EE) REST API with Spring Data JPA and MySQL, paired with an Angular 21 SPA using Standalone Components, Signals and the new @for/@if control flow for reactive real-time search.",
     context: "Based on a Get Arrays tutorial, refactored to current versions (Angular 21, Spring Boot 4.1, Java 26). Backend and MySQL run with Docker Compose; frontend tested with Vitest.",
   },
+  {
+    id: 5,
+    title: "AUZANGATE",
+    description: "Bilingual e-commerce for technical outdoor apparel with admin panel, deployed on Cloudflare Workers.",
+    image: "/projects/auzangate/auzangate.png",
+    features: ["Multi-language (ES/EN)", "Catalog by category & series", "Color-aware product gallery", "Admin panel (JWT httpOnly cookie)", "SEO (sitemap, JSON-LD)", "CI with e2e tests"],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "i18n", "NestJS", "Prisma", "MySQL", "Docker", "Vitest", "Cloudflare Workers"],
+    gallery: [
+      { src: "/projects/auzangate/product.png", caption: "Product page" },
+      { src: "/projects/auzangate/series.png", caption: "Series listing" },
+      { src: "/projects/auzangate/auzangate.png", caption: "Home" },
+      { src: "/projects/auzangate/admin.png", caption: "Admin products" },
+    ],
+    github: "https://github.com/AndreRH09/Auzangate_ECommerce",
+    live: "https://auzangate-web.andreahrenzo.workers.dev/en",
+    problem: "An outdoor apparel brand needed an online store with a structured catalog (categories, series, color/size variants) and a back office to manage products without touching code.",
+    solution: "Built a pnpm + Turborepo monorepo: NestJS 12 REST API with Prisma 7 and MySQL 8.4, and a Next.js 16 / React 19 storefront and admin with next-intl, deployed to Cloudflare Workers via OpenNext.",
+    context: "Personal full-stack project with Conventional Commits, PR-based git flow and CI covering typecheck, lint, e2e tests, Worker build and Docker images.",
+  },
 ];
 
 export const skills = {
@@ -195,6 +214,16 @@ export const certifications = [
     link: "https://enperu-romero.ontidwit.com/badge?id=82a00644-644e-4f33-9971-314e6dd0685f",
     relevance: 4.5,
     logo: "/org/tidwit.jpg",
+  },
+  {
+    id: 11,
+    name: "Web Development Fundamentals",
+    description: "Web development concepts and processes to develop, deploy, and test websites; building interactive sites with HTML, CSS, and JavaScript in a simulated IDE; responsive design, accessibility, and the software development lifecycle",
+    issuer: "IBM SkillsBuild",
+    date: new Date(2026, 9, 26), // Octubre 26, 2026
+    link: "https://www.credly.com/badges/0d709257-b7b1-4b59-8022-3655dbd94b66",
+    relevance: 4,
+    logo: "/org/ibm.png",
   },
 ];
 

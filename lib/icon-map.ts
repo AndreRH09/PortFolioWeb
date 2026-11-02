@@ -48,6 +48,8 @@ import {
   SiMysql,
   SiDocker,
   SiBootstrap,
+  SiNestjs,
+  SiCloudflareworkers,
 } from "react-icons/si";
 
 // Devicons from react-icons/di
@@ -97,6 +99,8 @@ const techIcons: Record<string, IconEntry> = {
   Prisma: { kind: "component", Icon: SiPrisma, color: "#2D3748" },
   "Prisma 6.8": { kind: "component", Icon: SiPrisma, color: "#2D3748" },
   "Socket.IO": { kind: "component", Icon: SiSocketdotio, color: "#010101" },
+  NestJS: { kind: "component", Icon: SiNestjs, color: "#E0234E" },
+  "Cloudflare Workers": { kind: "component", Icon: SiCloudflareworkers, color: "#F38020" },
 
   // CMS & Content
   "Hygraph CMS": { kind: "component", Icon: SiContentful, color: "#009CAF" },
