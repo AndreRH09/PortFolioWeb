@@ -56,7 +56,7 @@ export default function Certifications() {
             );
             const ext = c.link?.startsWith("http");
             return (
-              <li key={c.id} data-k={c.id}>
+              <li key={c.id} data-k={c.id} data-reveal>
                 {c.link
                   ? <a href={c.link} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>{inner}</a>
                   : <span className="nolink">{inner}</span>}
