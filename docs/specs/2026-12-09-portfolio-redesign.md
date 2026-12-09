@@ -97,7 +97,7 @@ Updates in this redesign:
 | 3 | Hero + `CrackLoop` canvas | done |
 | 4 | Projects option A posters + native `<dialog>` details (DepthCarousel, framer-motion, lucide-react removed) | done |
 | 5 | Skills, Certifications, Contact, footer | done |
-| 6 | SEO updates above | pending |
+| 6 | SEO updates above (OG image uses `assets/Syncopate-Bold.ttf`, Apache 2.0) | done |
 
 ## Verification
 - `npm run lint`, `npm run build` (all static).
@@ -106,6 +106,7 @@ Updates in this redesign:
 - Lighthouse mobile: Performance >= 90, CLS < 0.05.
 
 ## Changelog
+- 2026-12-09: Phase 6 SEO done: `app/opengraph-image.tsx` (name + crack frame 0), title with `|`, sharper description, `summary_large_image`, Person JSON-LD with address, alumniOf, knowsAbout, email. `experience` placeholders deleted.
 - 2026-12-09: Phases 1–5 implemented. Sections moved from `app/sections/*/page.tsx` (they were public routes `/sections/*`, duplicate content) to `components/sections/`. Only client leaves: header, `CrackLoop`, project dialog, skills spotlight, certifications sort.
 - 2026-12-09: Hero particle disk replaced by the crack loop (storyboard approved). Preview `site.html` updated; canvas id `crack`. Client leaf renamed `SignalField.tsx` → `CrackLoop.tsx`.
 - 2026-12-09: Theme switched to white with graphite and lead text, purple removed everywhere (particle snare hits are now larger graphite dots). Certifications shrunk to a compact 2-column index. Projects option B (index + sticky preview) added next to option A (posters).
