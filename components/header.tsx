@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const sections = [
   { id: "hero", label: "Home" },
@@ -10,71 +10,58 @@ const sections = [
   { id: "contact", label: "Contact" },
 ];
 
+// Liquid glass pill: the active item is a graphite pill that slides; the bar hides on scroll down and returns on scroll up.
 export default function Header() {
-  const [activeSection, setActiveSection] = useState("hero");
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [active, setActive] = useState("hero");
+  const [hidden, setHidden] = useState(false);
+  const [pill, setPill] = useState({ left: 0, width: 0 });
+  const links = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
 
-      setLastScrollY(currentScrollY);
-
-      const sectionElements = sections
-        .map((s) => document.getElementById(s.id))
-        .filter((el) => el !== null) as HTMLElement[];
-
-      if (sectionElements.length > 0) {
-        const closest = sectionElements.reduce((prev, curr) => {
-          const prevDistance = Math.abs(prev.getBoundingClientRect().top - 100);
-          const currDistance = Math.abs(curr.getBoundingClientRect().top - 100);
-          return currDistance < prevDistance ? curr : prev;
-        });
-
-        const activeSectionId =
-          sections.find((s) => s.id === closest.id)?.id || "hero";
-        setActiveSection(activeSectionId);
-      }
+    // ponytail: passive scroll listener, rAF-throttled; the only way to read scroll direction
+    let lastY = window.scrollY, ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setHidden(y > lastY && y > 300);
+        lastY = y;
+        ticking = false;
+      });
     };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
+  }, []);
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
-  const handleNavClick = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  useEffect(() => {
+    const place = () => { const a = links.current[active]; if (a) setPill({ left: a.offsetLeft, width: a.offsetWidth }); };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-      }`}
-    >
-      <nav className="flex justify-center p-4 md:p-6">
-        <div className="flex gap-1 md:gap-10 px-4 py-2.5 md:px-15 md:py-2.5 rounded-full bg-white/10 backdrop-blur-3xl border border-white/20 shadow-3xl opacity-100">
-          {sections.map((section) => (
-            <button
-              key={section.id}
-              onClick={() => handleNavClick(section.id)}
-              className={`
-                px-2 py-2 md:px-10 md:py-2 rounded-full font-medium text-sm md:text-base opacity-120 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-foreground
-                transition-all duration-300 ease-out whitespace-nowrap
-                ${
-                  activeSection === section.id
-                    ? "bg-white/30 text-foreground shadow-lg backdrop-blur-xl border border-white/30"
-                    : "text-foreground/70 hover:text-foreground hover:bg-white/10"
-                }
-              `}
-            >
-              {section.label}
-            </button>
-          ))}
-        </div>
+    <header className={`hdr${hidden ? " hide" : ""}`}>
+      <nav aria-label="Main">
+        <span className="pill" aria-hidden="true" style={{ left: pill.left, width: pill.width }} />
+        {sections.map((s) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            ref={(el) => { links.current[s.id] = el; }}
+            className={active === s.id ? "on" : undefined}
+            aria-current={active === s.id ? "true" : undefined}
+          >
+            {s.label}
+          </a>
+        ))}
       </nav>
     </header>
   );

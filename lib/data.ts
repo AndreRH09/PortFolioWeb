@@ -90,30 +90,15 @@ export const projects = [
   },
 ];
 
-export const skills = {
-  languages: ["Python", "Java", "C++", "C#", "TypeScript", "Dart", "SQL"],
-  frontend: ["Next.js", "Flutter", "React", "Angular", "Tailwind CSS", "Bootstrap", "Jetpack Compose"],
-  backend: ["Spring Boot", "Supabase", "PostgreSQL", "MySQL", "Google Cloud Platform", "Vercel", "Power BI", "Machine Learning & AI Fundamentals", "Responsible AI", "AWS AI Practitioner", "Generative AI"],
-  tools: ["Git", "GitHub", "Docker", "VS Code"],
-  productivity: ["Microsoft Office Suite (Word, Excel)", "MOS Certified", "Document Automation", "Data Analysis & Spreadsheet Modeling"],
-};
-
-export const experience = [
-  {
-    id: 1,
-    role: "Senior Developer",
-    company: "Tech Company",
-    period: "2022 - Present",
-    description: "Leading frontend architecture and mentoring junior developers.",
-  },
-  {
-    id: 2,
-    role: "Full-stack Developer",
-    company: "Startup Inc",
-    period: "2020 - 2022",
-    description: "Built and maintained production web applications for millions of users.",
-  },
+// Grouped as in the redesign; the order inside each group is the order shown.
+export const skillGroups = [
+  { label: "Languages", items: ["TypeScript", "Java", "Python", "C++", "C#", "Dart", "Kotlin"] },
+  { label: "Frontend and mobile", items: ["Next.js", "React", "Angular", "Tailwind CSS", "Flutter", "Jetpack Compose"] },
+  { label: "Backend and data", items: ["Spring Boot", "NestJS", "Prisma", "Supabase", "PostgreSQL", "MySQL"] },
+  { label: "Cloud and tools", items: ["Google Cloud", "Vercel", "Docker", "Git", "GitHub"] },
 ];
+
+export const skillsAlso = "Power BI, Microsoft Office (MOS Word and Excel), machine learning fundamentals and generative AI on AWS.";
 
 export const certifications = [
   {
@@ -234,3 +219,5 @@ export const contact = {
 };
 
 export const cvUrl = "/cv.pdf";
+
+export const SITE_URL = "https://andre-renzo-anazco-huamanquispe-portfolio.vercel.app";

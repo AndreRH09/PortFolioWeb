@@ -45,3 +45,4 @@ next-env.d.ts
 .copilot/
 .git-copilot
 .vscode/copilot*
+.playwright-mcp/

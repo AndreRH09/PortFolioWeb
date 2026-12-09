@@ -1,8 +1,8 @@
-import Hero from "@/app/sections/hero/page";
-import Projects from "@/app/sections/projects/page";
-import Skills from "@/app/sections/skills/page";
-import Certifications from "@/app/sections/certifications/page";
-import Contact from "@/app/sections/contact/page";
+import Hero from "@/components/sections/hero";
+import Projects from "@/components/sections/projects";
+import Skills from "@/components/sections/skills";
+import Certifications from "@/components/sections/certifications";
+import Contact from "@/components/sections/contact";
 
 export default function Home() {
   return (
