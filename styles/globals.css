@@ -13,7 +13,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-padding-top: 88px; } /* smooth scroll comes from lenis (components/motion/SmoothScroll.tsx) */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 img { max-width: 100%; }
@@ -44,7 +44,7 @@ h1, h2, h3, p, ol, ul, figure { margin: 0; }
 
 /* Hero */
 #hero { position: relative; min-height: min(100dvh, 920px); display: flex; align-items: flex-end; overflow: hidden; }
-#hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hero canvas { position: absolute; display: block; pointer-events: none; } /* sized to the motion zone by CrackLoop */
 .hero-in { position: relative; width: 100%; padding-bottom: clamp(48px, 8vw, 104px); padding-top: 120px; }
 .hero-txt { max-width: 640px; display: flex; flex-direction: column; gap: 20px; }
 h1 { display: flex; flex-direction: column; gap: 10px; }

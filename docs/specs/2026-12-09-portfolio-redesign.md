@@ -65,7 +65,9 @@ Storyboard (frames): https://claude.ai/artifact/1Ciqq7QQLkviPGGHNkf2Rs. Working 
   - Under 120 px on either side: draw nothing.
 - Canvas stays full-hero behind the text, transparent (`clearRect`), `aria-hidden`.
 - Particle cap: 5000 on desktop, 2500 under 760 px.
-- The glow uses `ctx.filter = 'blur()'`, and is skipped where `filter` is not supported.
+- The glow is a sprite blurred once per resize (`ctx.filter = 'blur()'`), drawn with `drawImage` per frame; skipped where `filter` is not supported. Never blur per frame.
+- Canvas covers only the zone + 64px padding (not the whole hero). Dots and particles are batched into one path per colour/alpha bucket. The sweep fills only its band.
+- Budget: 60 fps with no frame over 33 ms at 4× CPU throttle (measured 2026-12-09; before the optimisation the morph/glow window fell to 14 fps with 150 ms frames).
 - Reduced motion: draw frame 0 once.
 - No pointer interaction. The 174 BPM beat no longer drives the hero; the loop has its own timing.
 
@@ -92,7 +94,7 @@ Updates in this redesign:
 | # | Scope | Status |
 |---|---|---|
 | 0 | Spec + preview | in preview |
-| 1 | Tokens, fonts (Syncopate), globals | done (MotionRoot/GSAP reveals and lenis deferred: the preview has none) |
+| 1 | Tokens, fonts (Syncopate), globals, lenis smooth scroll | done (MotionRoot/GSAP reveals deferred: the preview has none) |
 | 2 | Navbar | done |
 | 3 | Hero + `CrackLoop` canvas | done |
 | 4 | Projects option A posters + native `<dialog>` details (DepthCarousel, framer-motion, lucide-react removed) | done |
@@ -106,6 +108,7 @@ Updates in this redesign:
 - Lighthouse mobile: Performance >= 90, CLS < 0.05.
 
 ## Changelog
+- 2026-12-09: Smooth scroll with lenis (`components/motion/SmoothScroll.tsx`, lerp 0.08, wheel only, anchors honour scroll-padding, off under reduced motion; project dialog has `data-lenis-prevent`). CrackLoop optimised (see Hero motion budget).
 - 2026-12-09: Phase 6 SEO done: `app/opengraph-image.tsx` (name + crack frame 0), title with `|`, sharper description, `summary_large_image`, Person JSON-LD with address, alumniOf, knowsAbout, email. `experience` placeholders deleted.
 - 2026-12-09: Phases 1–5 implemented. Sections moved from `app/sections/*/page.tsx` (they were public routes `/sections/*`, duplicate content) to `components/sections/`. Only client leaves: header, `CrackLoop`, project dialog, skills spotlight, certifications sort.
 - 2026-12-09: Hero particle disk replaced by the crack loop (storyboard approved). Preview `site.html` updated; canvas id `crack`. Client leaf renamed `SignalField.tsx` → `CrackLoop.tsx`.
