@@ -141,12 +141,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   [data-reveal].in { opacity: 1; translate: 0 0; filter: none; }
 }
 
-/* Lens: diaphragm light at the bottom edge, visible only while scrolling. Blur + saturation + a faint orange/teal fringe, masked to fade upward.
-   z-index 4 keeps it under the nav (5). --lv (0..1) is scroll velocity from lenis. */
-.lens { position: fixed; left: 0; right: 0; bottom: 0; height: 26vh; z-index: 4; pointer-events: none;
-  backdrop-filter: blur(8px) saturate(1.6) contrast(1.06); -webkit-backdrop-filter: blur(8px) saturate(1.6) contrast(1.06);
-  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .55) 40%, transparent 100%);
-  opacity: min(1, calc(var(--lv, 0) * 1.8)); transition: opacity .35s ease-out; } /* only while scrolling: text at rest stays sharp */
-.lens::before { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply;
-  background: linear-gradient(90deg, rgba(249, 115, 22, .12), transparent 28%, transparent 72%, rgba(13, 148, 136, .12)); }
+/* Lens: glass bubble at the bottom edge, always on (SVG filter #lens in components/motion/SmoothScroll.tsx).
+   No mask: the displacement is 0 at the top edge, so there is no seam. z-index 4 keeps it under the nav (5).
+   Hidden where SVG backdrop filters are unsupported (Safari, Firefox) rather than faking it. */
+.lens { position: fixed; left: 0; right: 0; bottom: 0; height: 16vh; z-index: 4; pointer-events: none; display: none; }
+@supports (backdrop-filter: url(#lens)) and (not (-webkit-hyphens: none)) and (not (-moz-appearance: none)) {
+  .lens { display: block; backdrop-filter: url(#lens); }
+}
 @media (prefers-reduced-motion: reduce) { .lens { display: none; } }
