@@ -144,8 +144,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 /* Lens: glass bubble at the bottom edge, always on (SVG filter #lens in components/motion/SmoothScroll.tsx).
    No mask: the displacement is 0 at the top edge, so there is no seam. z-index 4 keeps it under the nav (5).
    Hidden where SVG backdrop filters are unsupported (Safari, Firefox) rather than faking it. */
-.lens { position: fixed; left: 0; right: 0; bottom: 0; height: 16vh; z-index: 4; pointer-events: none; display: none; }
-@supports (backdrop-filter: url(#lens)) and (not (-webkit-hyphens: none)) and (not (-moz-appearance: none)) {
+.lens { position: fixed; left: 0; right: 0; bottom: 0; height: 8vh; z-index: 4; pointer-events: none; display: none; }
+/* 8vh, mouse devices only: at 2x DPR a 16vh band dropped scrolling to 30 fps; 8vh holds 59-60. */
+@media (pointer: fine) { @supports (backdrop-filter: url(#lens)) and (not (-webkit-hyphens: none)) and (not (-moz-appearance: none)) {
   .lens { display: block; backdrop-filter: url(#lens); }
-}
+} }
 @media (prefers-reduced-motion: reduce) { .lens { display: none; } }

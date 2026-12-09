@@ -108,6 +108,7 @@ Updates in this redesign:
 - Lighthouse mobile: Performance >= 90, CLS < 0.05.
 
 ## Changelog
+- 2026-12-09: Lens cut to 8vh and mouse devices only (`pointer: fine`): at 2x DPR the 16vh band dropped scrolling to 27-30 fps; 8vh holds 60 at 1x and 2x. Lenis lerp 0.08 -> 0.1 (more responsive).
 - 2026-12-09: Lens is now an always-on glass bubble: SVG filter #lens on a 16vh bottom band, vertical t^3 displacement from an feImage gradient (0 at the top edge, so no seam and no mask), two dispersion passes (R+G 1.04, B 0.93) for the fringe. Filter sized in px (`userSpaceOnUse`; % regions misplace the map in Chromium) and re-attached after sizing. Not animated per frame (attribute changes rebuild the filter: 25-30 fps). Hidden where SVG backdrop filters are unsupported. 60 fps at 1x and 4x throttle.
 - 2026-12-09: Scroll motion: `[data-reveal]` fade-up (opacity, `translate`, blur) on project cards and certification rows, staggered 80ms per batch, once; hidden only under `(scripting: enabled) and (prefers-reduced-motion: no-preference)`. Lens: fixed `.lens` band at the bottom edge (backdrop blur + saturate + orange/teal fringe), z-index under the nav, opacity driven by lenis velocity (`--lv`), 0 at rest. Measured: no fps cost at 4x throttle.
 - 2026-12-09: Smooth scroll with lenis (`components/motion/SmoothScroll.tsx`, lerp 0.08, wheel only, anchors honour scroll-padding, off under reduced motion; project dialog has `data-lenis-prevent`). CrackLoop optimised (see Hero motion budget).

@@ -59,7 +59,7 @@ export default function SmoothScroll() {
 
     const lenis = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? null
-      : new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, anchors: true, autoRaf: true });
+      : new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, anchors: true, autoRaf: true });
     return () => { io.disconnect(); lenis?.destroy(); removeEventListener("resize", size); };
   }, []);
 
