@@ -50,7 +50,7 @@ export default function Header() {
   return (
     <header className={`hdr${hidden ? " hide" : ""}`}>
       <nav aria-label="Main">
-        <span className="pill" aria-hidden="true" style={{ left: pill.left, width: pill.width }} />
+        <span className="pill" aria-hidden="true" style={{ transform: `translateX(${pill.left}px)`, width: pill.width }} />
         {sections.map((s) => (
           <a
             key={s.id}
