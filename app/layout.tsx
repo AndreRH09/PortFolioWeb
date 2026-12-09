@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Syncopate } from "next/font/google";
 import "../styles/globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import { SITE_URL, contact, skillGroups } from "@/lib/data";
 
 const geistSans = Geist({
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <SmoothScroll />
         <Header />
         <main>{children}</main>
         <Footer />

@@ -11,6 +11,7 @@ export default function ProjectDialog({ title, children }: { title: string; chil
       <dialog
         ref={ref}
         className="pd"
+        data-lenis-prevent
         aria-label={`${title} details`}
         onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
       >

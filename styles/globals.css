@@ -13,7 +13,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-padding-top: 88px; } /* smooth scroll comes from lenis (components/motion/SmoothScroll.tsx) */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 img { max-width: 100%; }
@@ -44,7 +44,7 @@ h1, h2, h3, p, ol, ul, figure { margin: 0; }
 
 /* Hero */
 #hero { position: relative; min-height: min(100dvh, 920px); display: flex; align-items: flex-end; overflow: hidden; }
-#hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hero canvas { position: absolute; display: block; pointer-events: none; } /* sized to the motion zone by CrackLoop */
 .hero-in { position: relative; width: 100%; padding-bottom: clamp(48px, 8vw, 104px); padding-top: 120px; }
 .hero-txt { max-width: 640px; display: flex; flex-direction: column; gap: 20px; }
 h1 { display: flex; flex-direction: column; gap: 10px; }
@@ -132,3 +132,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 @media (max-width: 420px) { .hdr nav a[href="#certifications"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Reveal: projects and certifications fade up in sequence (SmoothScroll.tsx). Uses `translate`, so it composes with
+   the cert FLIP and hover `transform`. Hidden only when JS runs and motion is allowed. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] { opacity: 0; translate: 0 28px; filter: blur(6px); transition: opacity .8s cubic-bezier(.16, 1, .3, 1), translate .8s cubic-bezier(.16, 1, .3, 1), filter .8s cubic-bezier(.16, 1, .3, 1); }
+  .certs [data-reveal] { translate: 0 14px; filter: blur(3px); transition-duration: .6s; }
+  [data-reveal].in { opacity: 1; translate: 0 0; filter: none; }
+}
+
+/* Lens: glass bubble at the bottom edge, always on (SVG filter #lens in components/motion/SmoothScroll.tsx).
+   No mask: the displacement is 0 at the top edge, so there is no seam. z-index 4 keeps it under the nav (5).
+   Hidden where SVG backdrop filters are unsupported (Safari, Firefox) rather than faking it. */
+.lens { position: fixed; left: 0; right: 0; bottom: 0; height: 8vh; z-index: 4; pointer-events: none; display: none; }
+/* 8vh, mouse devices only: at 2x DPR a 16vh band dropped scrolling to 30 fps; 8vh holds 59-60. */
+@media (pointer: fine) { @supports (backdrop-filter: url(#lens)) and (not (-webkit-hyphens: none)) and (not (-moz-appearance: none)) {
+  .lens { display: block; backdrop-filter: url(#lens); }
+} }
+@media (prefers-reduced-motion: reduce) { .lens { display: none; } }

@@ -12,7 +12,7 @@ export default function Projects() {
         <h2 className="disp h2">Selected work</h2>
         <div className="posters">
           {list.map((p, i) => (
-            <article key={p.id} className={`card${i === 0 ? " wide" : ""}`}>
+            <article key={p.id} className={`card${i === 0 ? " wide" : ""}`} data-reveal>
               <div className="shot">
                 <Image
                   src={p.image}
